@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 18th Birthday Gracy ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    padding:40px 20px;
+    max-width:750px;
+    margin:auto;
+}
+
+h1{
+    font-size: clamp(2rem,6vw,3.5rem);
+    margin-bottom:10px;
+}
+
+p{
+    font-size: clamp(1rem,4vw,1.2rem);
+    line-height:1.7;
+}
+
+/* Button */
+button{
+    margin-top:25px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    background:white;
+    color:#ff4f81;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* Floating hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation: floatUp linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    to{
+        transform: translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Confetti canvas */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>🎂 Happy 18th Birthday Gracy ❤️</h1>
+
+    <p>
+        happy birthday maaa💖, today is the day the most beautiful woman I have ever seen
+        came into this world. You are not just my love… you are my heart,my soulmate,
+        my happiness, and my everything.
+    </p>
+
+    <p>
+        I know we had some misunderstandings recently and we are not talking like before.
+        From the bottom of my heart, I want to say I am truly sorry.
+        You mean too much to me to ever lose you. I hope this birthday brings us closer again.
+
+    </p>
+
+    <p>
+        I love you so much. Please always take care of your health,
+        eat well, sleep properly, and keep smiling —
+        because your smile lights up my whole world.
+    </p>
+
+    <p>
+        May your 18th year bring you happiness, success, peace,
+        and countless beautiful moments. I hope this birthday
+        marks a fresh start for us, filled with love and understanding.
+        I will always stand by you. miss you so much maa 💖
+    </p>
+
+    <button onclick="launchConfetti()">Tap to Celebrate 🎉</button>
+</div>
+
+<script>
+/* CONFETTI */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+let confetti=[];
+
+function createConfetti(){
+    for(let i=0;i<180;i++){
+        confetti.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height-canvas.height,
+            r:Math.random()*6+2,
+            d:Math.random()*60,
+            color:`hsl(${Math.random()*360},70%,60%)`
+        });
+    }
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c=>{
+        ctx.fillStyle=c.color;
+        ctx.fillRect(c.x,c.y,c.r,c.r);
+    });
+    update();
+}
+
+function update(){
+    confetti.forEach(c=>{
+        c.y+=Math.cos(c.d)+2;
+        c.x+=Math.sin(c.d);
+        if(c.y>canvas.height){
+            c.y=-10;
+            c.x=Math.random()*canvas.width;
+        }
+    });
+}
+
+function animate(){
+    draw();
+    requestAnimationFrame(animate);
+}
+
+function launchConfetti(){
+    confetti=[];
+    createConfetti();
+}
+animate();
+
+/* FLOATING HEARTS */
+const hearts=["❤️","💖","💕","💘","💗"];
+for(let i=0;i<30;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(6+Math.random()*5)+"s";
+    h.style.fontSize=(18+Math.random()*22)+"px";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
